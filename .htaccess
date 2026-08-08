@@ -1,0 +1,222 @@
+# ─────────────────────────────────────────────────────────────
+# AQZTools — Apache rewrite rules + security
+# ─────────────────────────────────────────────────────────────
+# Goals:
+#   1) Keep clean URLs (/about.php, /zakat-calculator.php) even
+#      though files now live in pages/ and tools/islamic/.
+#   2) Block direct browser access to internal folders.
+#   3) Serve sitemap.php at the conventional /sitemap.xml URL.
+#
+# Works locally (XAMPP) and on production. No RewriteBase required.
+# ─────────────────────────────────────────────────────────────
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # ── Block direct access to internal folders ─────────────
+    RewriteRule ^(includes|database)(/.*)?$ - [F,L]
+
+    # ── Pretty URLs: drop the .php extension ───────────────
+    # `/blog`, `/about`, `/admin/categories` etc. — if the request has no
+    # extension and doesn't match a real file or directory, retry with .php
+    # appended. The L+restart lets the tool/page managed block below still fire
+    # for slugs that need an internal redirect to tools/* or pages/*.
+# AQZ_TOOLS_AUTO_START — managed by admin (do not edit by hand)
+    RewriteRule ^islamic\-tools/zakat\-calculator/?$  tools/islamic/zakat-calculator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^zakat\-calculator(?:\.php|/)?$  /islamic-tools/zakat-calculator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/islamic/zakat\-calculator(?:\.php|/)?$  /islamic-tools/zakat-calculator/  [R=301,L]
+    RewriteRule ^generator\-tools/gamertag\-generator/?$  tools/generators/gamertag-generator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^gamertag\-generator(?:\.php|/)?$  /generator-tools/gamertag-generator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/generators/gamertag\-generator(?:\.php|/)?$  /generator-tools/gamertag-generator/  [R=301,L]
+    RewriteRule ^islamic\-tools/ramadan\-calendar/?$  tools/islamic/ramadan-calendar.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^ramadan\-calendar(?:\.php|/)?$  /islamic-tools/ramadan-calendar/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/islamic/ramadan\-calendar(?:\.php|/)?$  /islamic-tools/ramadan-calendar/  [R=301,L]
+    RewriteRule ^generator\-tools/weird\-text\-generator/?$  tools/generators/weird-text-generator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^weird\-text\-generator(?:\.php|/)?$  /generator-tools/weird-text-generator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/generators/weird\-text\-generator(?:\.php|/)?$  /generator-tools/weird-text-generator/  [R=301,L]
+    RewriteRule ^islamic\-tools/fasting\-calculator/?$  tools/islamic/fasting-calculator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^fasting\-calculator(?:\.php|/)?$  /islamic-tools/fasting-calculator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/islamic/fasting\-calculator(?:\.php|/)?$  /islamic-tools/fasting-calculator/  [R=301,L]
+    RewriteRule ^generator\-tools/random\-emoji\-generator/?$  tools/generators/random-emoji-generator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^random\-emoji\-generator(?:\.php|/)?$  /generator-tools/random-emoji-generator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/generators/random\-emoji\-generator(?:\.php|/)?$  /generator-tools/random-emoji-generator/  [R=301,L]
+    RewriteRule ^islamic\-tools/ramadan\-countdown/?$  tools/islamic/ramadan-countdown.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^ramadan\-countdown(?:\.php|/)?$  /islamic-tools/ramadan-countdown/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/islamic/ramadan\-countdown(?:\.php|/)?$  /islamic-tools/ramadan-countdown/  [R=301,L]
+    RewriteRule ^generator\-tools/tiktok\-username\-generator/?$  tools/generators/tiktok-username-generator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tiktok\-username\-generator(?:\.php|/)?$  /generator-tools/tiktok-username-generator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/generators/tiktok\-username\-generator(?:\.php|/)?$  /generator-tools/tiktok-username-generator/  [R=301,L]
+    RewriteRule ^islamic\-tools/fitrana\-calculator/?$  tools/islamic/fitrana-calculator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^fitrana\-calculator(?:\.php|/)?$  /islamic-tools/fitrana-calculator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/islamic/fitrana\-calculator(?:\.php|/)?$  /islamic-tools/fitrana-calculator/  [R=301,L]
+    RewriteRule ^generator\-tools/instagram\-bio\-generator/?$  tools/generators/instagram-bio-generator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^instagram\-bio\-generator(?:\.php|/)?$  /generator-tools/instagram-bio-generator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/generators/instagram\-bio\-generator(?:\.php|/)?$  /generator-tools/instagram-bio-generator/  [R=301,L]
+    RewriteRule ^generator\-tools/old\-english\-text\-generator/?$  tools/generators/old-english-text-generator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^old\-english\-text\-generator(?:\.php|/)?$  /generator-tools/old-english-text-generator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/generators/old\-english\-text\-generator(?:\.php|/)?$  /generator-tools/old-english-text-generator/  [R=301,L]
+    RewriteRule ^islamic\-tools/qurbani\-calculator/?$  tools/islamic/qurbani-calculator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^qurbani\-calculator(?:\.php|/)?$  /islamic-tools/qurbani-calculator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/islamic/qurbani\-calculator(?:\.php|/)?$  /islamic-tools/qurbani-calculator/  [R=301,L]
+    RewriteRule ^health\-tools/water\-fasting\-calculator/?$  tools/health/water-fasting-calculator.php  [L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^water\-fasting\-calculator(?:\.php|/)?$  /health-tools/water-fasting-calculator/  [R=301,L]
+    RewriteCond %{ENV:REDIRECT_STATUS} ^$
+    RewriteRule ^tools/health/water\-fasting\-calculator(?:\.php|/)?$  /health-tools/water-fasting-calculator/  [R=301,L]
+    RewriteRule ^islamic\-tools/?$  /index.php#islamic-tools  [R=301,NE,L]
+    RewriteRule ^generator\-tools/?$  /index.php#generator-tools  [R=301,NE,L]
+    RewriteRule ^health\-tools/?$  /index.php#health-tools  [R=301,NE,L]
+    RewriteRule ^about\.php$  pages/about.php  [L]
+    RewriteRule ^contact\.php$  pages/contact.php  [L]
+    RewriteRule ^privacy\.php$  pages/privacy.php  [L]
+    RewriteRule ^terms\.php$  pages/terms.php  [L]
+    RewriteRule ^disclaimer\.php$  pages/disclaimer.php  [L]
+    # AQZ_TOOLS_AUTO_END
+
+    # ── Blog posts: /blog/<slug>/  →  post.php?slug=<slug> ──
+    # Pretty URLs for individual articles. The matched slug is passed as a
+    # query string so post.php's existing $_GET['slug'] handler keeps working.
+    RewriteRule ^blog/([a-z0-9][a-z0-9-]*)/?$ post.php?slug=$1 [L,QSA]
+
+        RewriteCond %{REQUEST_URI} !\.[a-z0-9]+$  [NC]
+    RewriteCond %{REQUEST_URI} !/$
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)$ $1.php [L]
+
+    # ── Static pages → pages/ folder ───────────────────────
+
+    # ── Tools → tools/<category>/ folder ───────────────────
+
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Security — block access to dotfiles and config files
+# ─────────────────────────────────────────────────────────────
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+<FilesMatch "\.(env|ini|sql|md|gitignore|gitkeep|log)$">
+    Require all denied
+</FilesMatch>
+
+# Allow robots.txt explicitly
+<Files "robots.txt">
+    Require all granted
+</Files>
+
+# ─────────────────────────────────────────────────────────────
+# Caching strategy
+#   - HTML/PHP responses: NEVER cache (so users always see latest pages).
+#     The asset_url() helper appends ?v={filemtime} to CSS/JS, so when those
+#     files change the URL changes and the browser fetches fresh.
+#   - Static assets: cached aggressively (CSS/JS/images/fonts) — safe because
+#     of the ?v= cache-bust on every URL.
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|php)$">
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+        Header set Pragma        "no-cache"
+        Header set Expires       "0"
+    </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css               "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/svg+xml          "access plus 1 month"
+    ExpiresByType image/png              "access plus 1 month"
+    ExpiresByType image/jpeg             "access plus 1 month"
+    ExpiresByType image/webp             "access plus 1 month"
+    ExpiresByType image/x-icon           "access plus 1 year"
+    ExpiresByType font/woff2             "access plus 1 year"
+</IfModule>
+
+# Compress text responses
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Default page
+DirectoryIndex index.php index.html
+
+# Hide directory listings
+Options -Indexes
+
+# ─────────────────────────────────────────────────────────────
+# Sitemap — serve dynamic sitemap.php at canonical /sitemap.xml URL
+# (Google + Bing expect /sitemap.xml; we generate it dynamically.)
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_rewrite.c>
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Custom 404 — branded "page not found" with search + tool links
+# ─────────────────────────────────────────────────────────────
+ErrorDocument 404 /404.php
+
+# ─────────────────────────────────────────────────────────────
+# Security headers (modern browsers + SEO trust signals)
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    # Stop our pages being framed by other sites (clickjacking)
+    Header always set X-Frame-Options "SAMEORIGIN"
+    # Stop browsers MIME-sniffing responses (defense in depth for XSS)
+    Header always set X-Content-Type-Options "nosniff"
+    # Send only origin on cross-origin navigations (privacy + analytics-friendly)
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    # Restrict powerful features we don't use
+    Header always set Permissions-Policy "geolocation=(self), microphone=(), camera=(), payment=(), usb=()"
+    # Cross-origin isolation for HSTS — only set on production HTTPS:
+    # On Hostinger, uncomment the next line AFTER you've confirmed every
+    # subdomain of aqztools.com is on HTTPS. Remove the comment to enable.
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Force HTTPS + non-www on production (commented for localhost dev)
+# Uncomment both blocks AFTER deploying to Hostinger + SSL is live.
+# ─────────────────────────────────────────────────────────────
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     # Force HTTPS
+#     RewriteCond %{HTTPS} off
+#     RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+#     # Force non-www (rewrite www.aqztools.com → aqztools.com)
+#     RewriteCond %{HTTP_HOST} ^www\.aqztools\.com$ [NC]
+#     RewriteRule ^ https://aqztools.com%{REQUEST_URI} [L,R=301]
+# </IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Block sensitive files (extends earlier dotfile/env block)
+# ─────────────────────────────────────────────────────────────
+<FilesMatch "(composer\.(json|lock)|package(-lock)?\.json|yarn\.lock|\.htaccess\.bak|README\.md|CLAUDE\.md|PHP-GUIDE\.md)$">
+    Require all denied
+</FilesMatch>

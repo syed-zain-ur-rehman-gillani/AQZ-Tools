@@ -1,0 +1,67 @@
+{
+    "about": {
+        "id": "about",
+        "slug": "about",
+        "title": "About",
+        "emoji": "👋",
+        "meta_title": "About — AQZTool gfhgfhf hjghjjg",
+        "meta_desc": "Meet the team behind AQZTool gfhgfhf hjghjjg — building free, beautifully simple online tools for everyday life. Our story, mission, and values.",
+        "meta_keys": "about aqztools, our story, mission, values, team",
+        "file": "about.php",
+        "status": "active",
+        "show_in_footer": true,
+        "sort_order": 10
+    },
+    "contact": {
+        "id": "contact",
+        "slug": "contact",
+        "title": "Contact Us",
+        "emoji": "📬",
+        "meta_title": "Contact Us — AQZTool gfhgfhf hjghjjg",
+        "meta_desc": "Get in touch with the AQZTool gfhgfhf hjghjjg team. Suggest a tool, report a bug, or just say hi. We read every message.",
+        "meta_keys": "contact aqztools, support, feedback, suggest a tool",
+        "file": "contact.php",
+        "status": "active",
+        "show_in_footer": true,
+        "sort_order": 20
+    },
+    "privacy": {
+        "id": "privacy",
+        "slug": "privacy",
+        "title": "Privacy Policy",
+        "emoji": "🔒",
+        "meta_title": "Privacy Policy — AQZTool gfhgfhf hjghjjg",
+        "meta_desc": "How AQZTool gfhgfhf hjghjjg collects, uses, and protects your information. No accounts, no tracking, no data sales — written in plain English.",
+        "meta_keys": "privacy policy, data protection, gdpr, cookies",
+        "file": "privacy.php",
+        "status": "active",
+        "show_in_footer": true,
+        "sort_order": 30
+    },
+    "terms": {
+        "id": "terms",
+        "slug": "terms",
+        "title": "Terms & Conditions",
+        "emoji": "📜",
+        "meta_title": "Terms & Conditions — AQZTool gfhgfhf hjghjjg",
+        "meta_desc": "The terms governing your use of AQZTool gfhgfhf hjghjjg. Plain-language rules covering acceptable use, intellectual property, liability and changes.",
+        "meta_keys": "terms and conditions, terms of service, tos, legal",
+        "file": "terms.php",
+        "status": "active",
+        "show_in_footer": true,
+        "sort_order": 40
+    },
+    "disclaimer": {
+        "id": "disclaimer",
+        "slug": "disclaimer",
+        "title": "Disclaimer",
+        "emoji": "⚠️",
+        "meta_title": "Disclaimer — AQZTool gfhgfhf hjghjjg",
+        "meta_desc": "Information on AQZTool gfhgfhf hjghjjg is provided for general guidance. This page outlines what we do and do not guarantee — especially for tools related to finance and religion.",
+        "meta_keys": "disclaimer, not financial advice, not religious ruling",
+        "file": "disclaimer.php",
+        "status": "active",
+        "show_in_footer": true,
+        "sort_order": 50
+    }
+}

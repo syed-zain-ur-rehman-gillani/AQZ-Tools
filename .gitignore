@@ -1,0 +1,45 @@
+# ── OS / Editor noise ────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-*
+
+# ── Logs and backups ─────────────────────────
+*.log
+*.bak
+*.tmp
+*.cache
+
+# ── Environment / secrets ────────────────────
+.env
+.env.local
+.env.*.local
+config.local.php
+
+# ── Uploads (user-generated content) ─────────
+# Keep the folder structure but ignore actual uploads.
+uploads/posts/*
+!uploads/posts/.gitkeep
+uploads/cache/
+
+# ── Dependencies (when added later) ──────────
+node_modules/
+vendor/
+composer.lock
+package-lock.json
+
+# ── Build output ─────────────────────────────
+dist/
+build/
+
+# ── Database dumps (except the schema sketch) ──
+database/*.sql.bak
+database/*.dump
+
+# ── Misc ─────────────────────────────────────
+*.zip
+*.tar.gz

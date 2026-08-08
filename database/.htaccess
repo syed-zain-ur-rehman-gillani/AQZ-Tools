@@ -1,0 +1,2 @@
+# Block direct access — SQL files should never be served over HTTP.
+Require all denied

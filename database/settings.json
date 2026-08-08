@@ -1,0 +1,35 @@
+{
+    "admin": {
+        "password_hash": "$2y$10$nE7i1Fv9PooxontaSe.1M.Ht.YYcIjSZceqnyf.xYs9.LXsNODP0a",
+        "username": "admin",
+        "theme": {
+            "preset": "violet",
+            "custom_color": "#2d1093"
+        }
+    },
+    "analytics": {
+        "ga_id": "",
+        "gsc_verification": "",
+        "track_visits": true
+    },
+    "general": {
+        "site_name": "AQZTools",
+        "site_title": "Free Online Tools",
+        "home_title": "AQZTools",
+        "site_description": "",
+        "site_keywords": [],
+        "footer_about": "",
+        "site_url": "https://aqztools.com",
+        "site_locale": "en_US",
+        "site_lang": "en",
+        "theme_color": "#059669",
+        "logo_url": "",
+        "og_default": "",
+        "posts_per_page": 9
+    },
+    "org": {
+        "name": "AQZTools",
+        "founded": "2025",
+        "author": "AQZ Team"
+    }
+}
